@@ -35,6 +35,8 @@ website:
           - href: tools.qmd
             text: Free software choices
     right:
+      - href: es.qmd
+        text: Español
       - icon: github
         href: https://github.com/TheThunda01/colombia-dengue-atlas
         aria-label: Source repository

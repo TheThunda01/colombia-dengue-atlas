@@ -19,6 +19,8 @@ include-in-header:
 Why does Bogotá appear hatched on the map? Colombia’s National Institute of Health published dengue records for Antioquia in every week of 2019. Its public dataset has no dengue records for Bogotá that year, so the atlas leaves the count unknown.
 
 [Explore Antioquia in 2019](explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate){.overview-primary} [Compare Bogotá](explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate){.overview-secondary}
+
+[Lea la guía en español](es.qmd){lang=es hreflang=es}
 :::
 ::: {#overview-map}
 :::
