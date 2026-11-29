@@ -172,7 +172,7 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         page.reload(wait_until='domcontentloaded');ready();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         checks.append('844px narrow landscape: no page overflow')
         page.set_viewport_size({'width':1440,'height':1000})
-        document_pages=['index.html','methods.html','data.html','build-guide.html','tools.html','reasoning.html','glossary.html','figures.html']
+        document_pages=['index.html','methods.html','data.html','build-guide.html','tools.html','reasoning.html','glossary.html','figures.html','es.html']
         navigation={};checked_links=set();figure_downloads=set()
         for name in document_pages:
             resp=page.goto(urljoin(url,name),wait_until='domcontentloaded');assert resp.status==200
@@ -256,6 +256,26 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         assert len(exported) == 1 and exported[0]['cases'] == '' and exported[0]['cases_per_100k'] == ''
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         checks.append('Worked comparison opens both saved views, preserves missing Bogotá values in CSV, and fits mobile portrait')
+        # Follow both examples from the Spanish entry page with the same public filters.
+        page.goto(urljoin(url, 'index.html'))
+        page.get_by_role('link', name='Lea la guía en español').click()
+        assert page.locator('html').get_attribute('lang').split('-')[0] == 'es'
+        spanish_url = page.url
+        assert urlparse(spanish_url).path.endswith('/es.html')
+        annual_counts = page.locator('main table tbody tr td:last-child').all_inner_texts()
+        assert annual_counts == ['122.992', '76.220', '49.174', '65.428']
+        for place, code, cases, weeks, rate in [
+            ('Antioquia', '05', '4,980', '52 / 52', '76.4'),
+            ('Bogotá', '11', 'No data', '0 / 52', 'No data'),
+        ]:
+            page.goto(spanish_url)
+            page.get_by_role('link', name=f'Ver {place} en 2019').click()
+            ready()
+            assert page.locator('#department').input_value() == code
+            assert page.locator('#kpi-cases').inner_text() == cases
+            assert page.locator('#kpi-availability').inner_text() == weeks
+            assert page.locator('#kpi-rate').inner_text() == rate
+        checks.append('Spanish overview shows the four mapped totals and links to the two matching 2019 selections')
         # Verify a visible failure state using a separate page with deliberate network failure.
         offline=context.new_page();offline.route('**/data/atlas.json',lambda route:route.abort())
         offline.goto(urljoin(url,'explore.html'),wait_until='domcontentloaded');offline.locator('#app-error').wait_for(state='visible')

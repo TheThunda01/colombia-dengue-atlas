@@ -1,0 +1,46 @@
+---
+title: "Atlas de vigilancia del dengue en Colombia"
+lang: es
+format:
+  html:
+    lang: es
+---
+
+¿Por qué Bogotá aparece rayada en el mapa de 2019? Para ese año, los datos del Instituto Nacional de Salud (INS) incluyen registros de dengue en Antioquia durante las 52 semanas epidemiológicas. En cambio, para Bogotá no hay ningún registro de ese evento. El rayado hace visible ese vacío. Sin registros, no se puede concluir que hubo cero casos.
+
+## Compare Antioquia y Bogotá
+
+En Antioquia, los registros suman **4.980 casos de dengue** en 2019. Según el Departamento Administrativo Nacional de Estadística (DANE), ese año el departamento tenía **6.518.070 habitantes**. Al dividir los casos registrados por la población total y multiplicar por 100.000, se obtienen **76,4 casos por cada 100.000 habitantes**. Para Bogotá se conoce la población, pero faltan los datos de casos para hacer ese cálculo.
+
+Puede abrir el explorador con el mismo evento y las mismas semanas para ambos lugares. Los controles están en inglés.
+
+- [Ver Antioquia en 2019](explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate)
+- [Ver Bogotá en 2019](explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate)
+
+## ¿Qué muestran los cuatro años?
+
+El atlas suma los casos registrados por departamento de procedencia. La tabla corresponde al **evento 210 (dengue)**. El **evento 220 (dengue grave)** se puede consultar por separado en el explorador. Los totales de la tabla excluyen los registros de procedencia extranjera o desconocida.
+
+```{python}
+#| echo: false
+#| output: asis
+import json
+from pathlib import Path
+from IPython.display import Markdown, display
+
+audit = json.loads(Path("data/surveillance_audit.json").read_text(encoding="utf-8"))
+lines = ["| Año | Casos registrados de dengue |", "| --- | ---: |"]
+for record in audit["annual_audit"]:
+    if record["event_code"] == "210":
+        cases = f"{record['mapped_cases']:,}".replace(",", ".")
+        lines.append(f"| {record['year']} | {cases} |")
+display(Markdown("\n".join(lines)))
+```
+
+Antes de comparar dos lugares, revise cuántas semanas tienen datos. Basta con que haya un registro municipal para que una semana cuente como observada en el departamento. Incluso con 52 semanas observadas, podrían faltar municipios o casos. Además, el lugar de procedencia puede diferir del lugar de residencia. Al interpretar la cifra por cada 100.000 habitantes, tenga en cuenta que el atlas usa la población total del DANE y que la incidencia oficial del INS usa la población en riesgo.
+
+## Consulte los datos
+
+Para revisar el ejemplo de 2019, [descargue la tabla por departamento y año (CSV)](data/map_comparison.csv). También puede consultar los [registros semanales por departamento y evento (CSV)](data/surveillance_weekly.csv) y la [población anual del DANE utilizada en el atlas (CSV)](data/population.csv).
+
+[Fuentes y diccionario de datos (en inglés)](data.qmd) · [Página principal en inglés](index.qmd)

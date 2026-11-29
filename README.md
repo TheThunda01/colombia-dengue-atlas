@@ -4,7 +4,7 @@
 
 Why is Bogotá hatched on the map? In 2019, Colombia’s National Institute of Health (INS) published dengue records for Antioquia in all 52 weeks. They sum to 4,980 cases. The same extract has no dengue records for Bogotá, so the Atlas leaves its case count unknown.
 
-[Explore Antioquia in 2019](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Compare Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Browse the full Atlas](https://thethunda01.github.io/colombia-dengue-atlas/)
+[Explore Antioquia in 2019](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Compare Bogotá](https://thethunda01.github.io/colombia-dengue-atlas/explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate) · [Browse the full Atlas](https://thethunda01.github.io/colombia-dengue-atlas/) · [Guía en español](https://thethunda01.github.io/colombia-dengue-atlas/es.html)
 
 ## Read a department comparison
 
