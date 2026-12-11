@@ -11,6 +11,7 @@ import {
   mapSummaries,
   rateScaleMaximum,
   timeSeries,
+  timelinePoints,
   csv,
 } from "../site/assets/model.mjs";
 
@@ -229,6 +230,32 @@ test("explicit zero test fixture remains a numeric zero in model and CSV", () =>
   assert.equal(table[0].explicit_zero_weeks, 1);
   const records = parseCsv(csv(table));
   assert.equal(records[1][records[0].indexOf("cases")], "0");
+});
+
+test("the timeline separates filtered seasons without changing the selected weeks", () => {
+  const s = state({ department: "05", end: 2020, first: 10, last: 12 });
+  const series = timeSeries(data, s);
+  const points = timelinePoints(data, series);
+  assert.deepEqual(points.map((r) => r?.cases ?? null), [69, 63, 59, null, 81, 54, 33]);
+  assert.equal(points[3], null);
+  assert.deepEqual(points.filter(Boolean), series);
+  assert.equal(selectedRows(data, s).length, 6);
+
+  const absent = timelinePoints(data, timeSeries(data, { ...s, department: "11" }));
+  assert.equal(absent[2].label, "2019-W12");
+  assert.equal(absent[2].cases, null);
+  assert.equal(absent[3], null);
+});
+
+test("only a filtered week 53 breaks the line between full 52-week selections", () => {
+  const series = timeSeries(data, defaults);
+  assert.deepEqual(timelinePoints(data, series), series);
+  const limited = timeSeries(data, state({ last: 52 }));
+  const points = timelinePoints(data, limited);
+  assert.equal(points.length, limited.length + 1);
+  assert.equal(points[103].label, "2020-W52");
+  assert.equal(points[104], null);
+  assert.equal(points[105].label, "2021-W01");
 });
 
 test("week 53 appears only in 2020 without inventing other years", () => {

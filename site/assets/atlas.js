@@ -7,6 +7,7 @@ import {
   mapSummaries,
   rateScaleMaximum,
   timeSeries,
+  timelinePoints,
   sumPresent,
   csv,
 } from "./model.mjs";
@@ -207,12 +208,20 @@ async function renderPlots() {
     if (!$(id).classList.contains("js-plotly-plot")) $(id).innerHTML = "";
   }
   const narrow = window.matchMedia("(max-width: 650px)").matches;
-  const tick = series.filter((r, i) =>
-      narrow
-        ? i === 0 || r.year !== series[i - 1].year
-        : i === 0 || r.week === 1 || r.week === 26,
+  const points = timelinePoints(data, series),
+    tick = series.filter((r, i) =>
+      i === 0 || r.year !== series[i - 1].year ||
+      (!narrow && state.first === 1 && state.last >= 40 && r.week === 26),
     ),
     l = layout();
+  l.shapes = [];
+  points.forEach((point, i) => {
+    if (point === null)
+      l.shapes.push({
+        type: "line", xref: "x", x0: i, x1: i, yref: "paper", y0: 0, y1: 1,
+        line: { color: "#52666d", width: 1.5, dash: "dash" },
+      });
+  });
   l.xaxis = {
     ...l.xaxis,
     tickvals: tick.map((r) => r.label),
@@ -226,15 +235,15 @@ async function renderPlots() {
     $("timeline"),
     [
       {
-        x: series.map((r) => r.label),
-        y: series.map((r) => r.cases),
+        x: points.map((r, i) => r?.label ?? `Filtered interval ${i}`),
+        y: points.map((r) => r?.cases ?? null),
         type: "scatter",
         mode: "lines+markers",
         marker: { size: 3, color: "#166b70" },
         connectgaps: false,
         line: { color: "#166b70", width: 2 },
-        customdata: series.map(
-          (r) => `${r.present}/${r.expected} department cells present`,
+        customdata: points.map(
+          (r) => r && `${r.present}/${r.expected} department cells present`,
         ),
         hovertemplate:
           "%{x}<br>%{y:,} recorded cases<br>%{customdata}<extra></extra>",

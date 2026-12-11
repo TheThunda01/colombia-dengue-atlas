@@ -71,7 +71,7 @@ page-layout: full
     <h2 id="time-title">Weekly recorded cases</h2>
     <p id="time-description" class="chart-description"></p>
     <div id="timeline" class="plot" role="img" aria-labelledby="time-title" aria-describedby="time-description timeline-encoding"></div>
-    <p class="source-note" id="timeline-encoding">Each point shows one week. A gap means no source rows. An open circle marks a weekly sum with records from only some of the selected departments.</p>
+    <p class="source-note" id="timeline-encoding">Each point shows one week. A vertical dashed line marks weeks skipped by your filter. Within a selected period, a gap means no source records. An open circle marks a weekly sum with records from only some of the selected departments.</p>
   </section>
   <section class="chart-section" aria-labelledby="season-title">
     <h2 id="season-title">Compare the same weeks across years</h2>

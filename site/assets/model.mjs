@@ -150,6 +150,22 @@ export function timeSeries(data, s) {
       expected: rows.length,
     }));
 }
+// A null point separates filtered periods on the chart only. A selected week
+// with no records is still a real point with its own label and null cases.
+export function timelinePoints(data, series) {
+  const lastWeek = new Map();
+  for (const { year, week } of data.rows)
+    lastWeek.set(year, Math.max(lastWeek.get(year) ?? 0, week));
+  const points = [];
+  for (const row of series) {
+    const previous = points.at(-1);
+    if (previous && row.year !== previous.year &&
+        (row.week !== 1 || previous.week !== lastWeek.get(previous.year)))
+      points.push(null);
+    points.push(row);
+  }
+  return points;
+}
 export function csv(rows) {
   if (!rows.length) return "";
   const fields = Object.keys(rows[0]);

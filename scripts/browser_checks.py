@@ -74,6 +74,17 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
             assert f'{present:,} of {expected:,} cells' in year_bars.nth(i).inner_text()
         checks.append('Annual availability bars agree with the downloaded department-year summaries')
         checks.append('Default summary CSV agrees with table and source totals; Bogota remains blank')
+        select('department','05');select('year-end',2020);number('week-start',10);number('week-end',12)
+        timeline=page.locator('#timeline')
+        assert timeline.evaluate('(el)=>el.data[0].y')==[69,63,59,None,81,54,33]
+        assert timeline.locator('.scatterlayer .js-line').count()==2
+        assert timeline.evaluate('(el)=>el.layout.shapes.map(s=>s.x0)')==[3]
+        assert timeline.locator('.xtick text').all_text_contents()==['2019 W10','2020 W10']
+        weekly,_=downloaded('download-weekly')
+        assert len(weekly)==6 and page.locator('#kpi-availability').inner_text()=='6 / 6'
+        page.locator('#reset').click();ready()
+        assert timeline.evaluate('(el)=>el.layout.shapes.length')==0
+        checks.append('Filtered seasons have separate lines and a divider, with only six selected weeks in the CSV and coverage')
         # A rate color must retain its meaning as the selected time window changes.
         select('metric','rate')
         rate_legend=page.locator('#map-legend .legend-endpoints').all_text_contents()

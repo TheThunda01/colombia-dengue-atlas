@@ -39,6 +39,10 @@ display(Markdown("\n".join(lines)))
 
 Antes de comparar dos lugares, revise cuántas semanas tienen datos. Basta con que haya un registro municipal para que una semana cuente como observada en el departamento. Incluso con 52 semanas observadas, podrían faltar municipios o casos. Además, el lugar de procedencia puede diferir del lugar de residencia. Al interpretar la cifra por cada 100.000 habitantes, tenga en cuenta que el atlas usa la población total del DANE y que la incidencia oficial del INS usa la población en riesgo.
 
+## ¿Cómo se leen los cortes de la línea semanal?
+
+Al [comparar las semanas 10 a 12 de 2019 y 2020 en Antioquia](explore.html?department=05&event=210&start=2019&end=2020&first=10&last=12&metric=cases), la línea vertical discontinua separa los dos períodos. El filtro excluye las semanas intermedias. Dentro de cada período, una interrupción de la serie indica que faltan registros para esa semana. Se desconoce el número de casos.
+
 ## Consulte los datos
 
 Para revisar el ejemplo de 2019, [descargue la tabla por departamento y año (CSV)](data/map_comparison.csv). También puede consultar los [registros semanales por departamento y evento (CSV)](data/surveillance_weekly.csv) y la [población anual del DANE utilizada en el atlas (CSV)](data/population.csv).
