@@ -6,12 +6,12 @@
   "invalid_json_numbers": 0,
   "atlas_bytes": 3296220,
   "inputs": {
-    "departments.geojson": "8a9b8cdcfb8373bf5f38b9360fb32cbdcd03de2b3396fd890ae1766f9fb46b12",
+    "departments.geojson": "12e47ef9e4dffce6838ea0658fcdbe0987163369302cfe1ac1b0857ef1e7df04",
     "map_comparison.csv": "e95ca72cb59876fde202763fdb726a1d10877666149052686b864eb79899d7a3",
-    "population.csv": "ba2fcec7fcd6af6bf117b6de7a532fa914b0713cbd7c2cb3bf1c650c6f245b1e",
-    "surveillance_audit.json": "ea310b4a7092e34525a56df61ac665fe91596eaafcedddd05fee52829c22cf16",
+    "population.csv": "9e20df387c69c539f79bd6f245b36cdd15588b9088929920fab53930cb457ef8",
+    "surveillance_audit.json": "2d1e83cf9eb389850cc6850e5c3570a2e162daf07ae93b73c48f74b337f42756",
     "surveillance_weekly.csv": "72c24ba46272ca5a5b162351e6229ef71144cde88d162903a6be4f7534ded4b4",
-    "surveillance_weekly.json": "528dffe73b91e313bbfe3d40d01823b5677c062d6e756a0572d91d85ed691da1"
+    "surveillance_weekly.json": "d48398d5a58dec0381ecab2af204d33381347e191c15708c46ac03584a97a096"
   },
   "browser_data_sha256": "3d200261906b98481796456df5ac3ce9a61815e58472f5b563b213a1c2217512"
 }

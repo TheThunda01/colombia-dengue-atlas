@@ -69,7 +69,7 @@ def prepare(download: bool = False) -> dict:
     output = ROOT / "data/processed"
     output.mkdir(parents=True, exist_ok=True)
     population = population_frame(raw / "population.xlsx")
-    population.to_csv(output / "population.csv", index=False)
+    population.to_csv(output / "population.csv", index=False, lineterminator="\n")
 
     boundaries = gpd.read_file(raw / "departments.geojson")
     if len(boundaries) != 33 or set(boundaries.dpto_ccdgo) != EXPECTED_CODES:
@@ -97,7 +97,7 @@ def prepare(download: bool = False) -> dict:
     geojson = json.loads(boundaries.to_json(drop_id=True))
     for feature in geojson["features"]:
         feature["id"] = feature["properties"]["department_code"]
-    (output / "departments.geojson").write_text(json.dumps(geojson, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    (output / "departments.geojson").write_text(json.dumps(geojson, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     report = {
         "population_rows": len(population), "department_units": 33, "years": list(YEARS),
         "unmatched_population_codes": [], "unmatched_boundary_codes": [],
@@ -111,7 +111,7 @@ def prepare(download: bool = False) -> dict:
         "limits": "Display boundaries are fixed MGN2025, not reconstructed annual historical boundaries. No polygon overlay assigns cases. Total-population rates are not INS population-at-risk incidence.",
     }
     (ROOT / "reports").mkdir(exist_ok=True)
-    (ROOT / "reports/geography_validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "reports/geography_validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     return report
 
 

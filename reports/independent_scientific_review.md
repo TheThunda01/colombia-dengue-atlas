@@ -1,8 +1,8 @@
-# Independent scientific/data review
+# Source and processing checks
 
-Review date: 2 November 2026. This is an AI-assisted source and processing review, not an epidemiological validation of surveillance capture.
+On 2 November 2026, a separate calculation checked the processing of the published source rows. These checks do not validate how well surveillance captured infections.
 
-## Executed independent checks
+## Reconciliation with the source rows
 
 A separate standard-library Python calculation loaded the four original `ins_dengue_2019.json` through `ins_dengue_2022.json` files, aggregated by published department/year/week/event identifiers, and compared every cell with `data/processed/surveillance_weekly.json`.
 

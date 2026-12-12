@@ -154,7 +154,7 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         checks.append('Single-week point visible; inverted range shows empty state, disables downloads and never emits NaN map values')
         page.locator('#reset').click();ready();number('week-start',53);number('week-end',53)
         rows,_=downloaded('download');assert {r['year'] for r in rows}=={'2020'}
-        checks.append('Week53-only export includes only2020; other years are not invented')
+        checks.append('The week 53 export contains only 2020')
         page.locator('#reset').click();ready()
         page.locator('#map-container path[data-code="05"]').focus()
         page.set_viewport_size({'width':390,'height':844})
@@ -253,6 +253,10 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         assert page.locator('#kpi-cases').inner_text() == '4,980'
         assert page.locator('#kpi-availability').inner_text() == '52 / 52'
         assert page.locator('#kpi-rate').inner_text() == '76.4'
+        assert '6,518,070' in page.locator('#rate-calculation').inner_text()
+        assert '2019-W23, 2019-W27' in page.locator('#time-description').inner_text()
+        label = page.locator('#map-container path[data-code="05"]').get_attribute('aria-label')
+        assert '76.4 per 100,000 residents' in label and 'mean' not in label
         page.screenshot(path=str(screenshots / 'antioquia-2019-desktop.png'))
         page.set_viewport_size({'width': 390, 'height': 844})
         page.locator('.example-links').get_by_role('link', name='Bogotá').click()
@@ -261,6 +265,9 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         assert page.locator('#kpi-availability').inner_text() == '0 / 52'
         assert page.locator('#kpi-rate').inner_text() == 'No data'
         assert page.locator('.example-links a[aria-current]').inner_text() == 'Bogotá'
+        assert '7,533,202' in page.locator('#rate-calculation').inner_text()
+        assert 'rate is unknown' in page.locator('#rate-calculation').inner_text()
+        assert 'No data for this selection' in page.locator('#map-container path[data-code="11"]').get_attribute('aria-label')
         page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
         page.screenshot(path=str(screenshots / 'bogota-2019-mobile.png'))
         exported, _ = downloaded('download')
@@ -297,7 +304,7 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         browser.close()
     report={'checked_at_utc':datetime.now(timezone.utc).isoformat(),'url':url,'browser_channel':channel or 'chromium',
             'checks':checks,'page_errors':errors,'http_errors':failed,'passed':True,
-            'visual_review':'Screenshots captured; human/model visual review is recorded separately in reports/visual-guide-review-2026-11-02.md.'}
+            'visual_review':'Screenshot review is documented in reports/visual-guide-review-2026-11-02.md.'}
     (ROOT/'reports'/report_name).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
 

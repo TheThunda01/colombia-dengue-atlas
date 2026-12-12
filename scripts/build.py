@@ -63,18 +63,20 @@ def bundle() -> dict:
     payload={'meta':{k:meta[k] for k in ['source_id','snapshot_date','source_title','source_url','source_data_updated_utc','license']},
              'rows':rows,'population':pop,'departments':geometry_paths(geo)}
     output=ROOT/'site/data';output.mkdir(exist_ok=True)
-    (output/'atlas.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
+    (output/'atlas.json').write_bytes(json.dumps(payload,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8'))
     for name in ['surveillance_weekly.csv','population.csv','departments.geojson','surveillance_audit.json']:
         shutil.copyfile(processed/name,output/name)
     (ROOT/'site/assets/plotly.min.js').write_text(get_plotlyjs(),encoding='utf-8')
     # Check the source-level dataframe against bundle serialization.
     assert sum(r['cases'] or 0 for r in rows if r['event_code']=='210')==313814
+    inputs = ('departments.geojson', 'map_comparison.csv', 'population.csv',
+              'surveillance_audit.json', 'surveillance_weekly.csv', 'surveillance_weekly.json')
     report={'surveillance_cells':len(rows),'population_rows':len(population),'mapped_units':len(geo),
             'unmatched_geographic_codes':0,'invalid_json_numbers':0,
             'atlas_bytes':(output/'atlas.json').stat().st_size,
-            'inputs':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in processed.iterdir() if p.is_file()},
+            'inputs':{name: hashlib.sha256((processed/name).read_bytes()).hexdigest() for name in inputs},
             'browser_data_sha256':hashlib.sha256((output/'atlas.json').read_bytes()).hexdigest()}
-    (ROOT/'reports/build_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+    (ROOT/'reports/build_validation.json').write_text(json.dumps(report,indent=2)+'\n', encoding='utf-8', newline='\n')
     return payload
 
 
