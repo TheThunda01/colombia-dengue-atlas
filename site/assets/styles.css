@@ -154,6 +154,7 @@ figure img {
   padding: 1.1rem;
 }
 .filters label {
+  min-width: 0;
   font-size: 0.76rem;
   font-weight: 650;
   display: grid;
@@ -186,6 +187,7 @@ button:disabled {
   color: var(--ink);
 }
 .week-options {
+  min-width: 0;
   grid-column: 1/-1;
   font-size: 0.85rem;
   color: var(--muted);
@@ -199,12 +201,10 @@ summary {
   padding: 0.35rem 0;
 }
 .week-fields {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 8rem));
   gap: 1rem;
   margin: 0.5rem 0;
-}
-.week-fields input {
-  width: 8rem;
 }
 .week-options p {
   font-size: 0.8rem;
@@ -465,10 +465,12 @@ code {
 .cell-output-stdout pre {
   font-size: 0.85rem;
 }
-@media (max-width: 1000px) {
+@media (max-width: 1160px) {
   .filters {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+@media (max-width: 1000px) {
   .map-layout {
     gap: 1.5rem;
     grid-template-columns: 1.1fr 1fr;
@@ -505,9 +507,12 @@ code {
     gap: 1.6rem;
     margin: 2rem 0;
   }
-  .filters {
-    grid-template-columns: 1fr 1fr;
+  .filters,
+  .week-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem;
+  }
+  .filters {
     padding: 0.8rem;
   }
   .kpis {
@@ -708,4 +713,19 @@ body:has(.hero) #title-block-header {
     overflow: visible;
   }
   .navbar .navbar-title { white-space: normal; }
+}
+
+@media (max-width: 520px) {
+  .filters > label:has(#department, #event, #metric),
+  .filters > #reset {
+    grid-column: 1 / -1;
+  }
+  .filters select,
+  .filters input {
+    font-size: 1rem;
+  }
+  .filters .secondary-button {
+    min-height: 44px;
+    padding-block: 0.4rem;
+  }
 }

@@ -170,6 +170,32 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         assert page.locator('#timeline .xtick text').all_text_contents()==['2021']
         assert page.locator('#timeline').evaluate('(el)=>el.data[0].x')==[f'2021-W{week:02}' for week in range(10,21)]
         page.locator('#reset').click();ready()
+        # A collapsed week selector can hide overflow until the last field gains focus.
+        page.set_viewport_size({'width':320,'height':844})
+        number('week-start',2)
+        number('week-end',3)
+        page.locator('#week-end').focus()
+        # The responsive plots finish their resize after the viewport changes.
+        page.wait_for_function("""() => ['timeline', 'seasonal'].every(id => {
+            const plot = document.getElementById(id);
+            const svg = plot.querySelector('.main-svg');
+            return svg && Math.abs(svg.getBoundingClientRect().width - plot.clientWidth) <= 1;
+        })""", timeout=5000)
+        assert page.locator('#filters').evaluate("""form => {
+            const box = form.getBoundingClientRect();
+            const fields = form.querySelectorAll('select,input,button,summary');
+            return document.documentElement.scrollWidth <= innerWidth
+                && form.scrollWidth <= form.clientWidth + 1
+                && Array.from(fields).every(field => {
+                    const rect = field.getBoundingClientRect();
+                    return rect.width > 0 && rect.left >= box.left && rect.right <= box.right;
+                });
+        }""")
+        assert page.locator('#week-start').input_value() == '2'
+        assert page.locator('#week-end').input_value() == '3'
+        checks.append('At 320px both week fields and the other controls fit inside the expanded filter form')
+        page.locator('#reset').click();ready()
+        page.set_viewport_size({'width':390,'height':844})
         page.screenshot(path=str(screenshots/'mobile.png'),full_page=True)
         page.screenshot(path=str(screenshots/'mobile-viewport.png'))
         page.locator('#seasonal').scroll_into_view_if_needed();page.screenshot(path=str(screenshots/'mobile-seasonal.png'))
