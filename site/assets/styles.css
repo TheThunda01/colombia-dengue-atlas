@@ -190,6 +190,9 @@ button:disabled {
   font-size: 0.85rem;
   color: var(--muted);
 }
+#atlas summary, .provenance summary {
+  color: #31525c;
+}
 summary {
   cursor: pointer;
   font-weight: 600;
