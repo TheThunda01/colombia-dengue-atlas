@@ -91,8 +91,10 @@ annual rates. If weeks are restricted, the same weeks are used in every year;
 the result is **not annualized**. Week 53 is structurally available only in 2020,
 so a week-53-only multiyear rate is unavailable unless the selected year is 2020.
 
-These are **recorded cases per 100,000 total residents**, not official incidence
-per population at risk, age-standardized rates, or infection probabilities.
+The Atlas reports **recorded cases per 100,000 total residents**. The
+[INS dengue incidence indicator](https://www.ins.gov.co/conocenos/sig/SIG/MNL-R02.0000-002.pdf#page=132)
+uses the population at risk. The Atlas does not estimate age-standardized
+rates or individual infection probabilities.
 Total population includes residents outside transmission areas, and an
 occurrence-based numerator need not represent resident-only events. Missing
 weekly records remain a limitation of the numerator. No uncertainty interval
@@ -140,10 +142,8 @@ do not establish surveillance sensitivity, complete population coverage,
 causality, absence of underreporting, or comparability with differently defined
 PAHO and INS bulletin series. See [source choices](https://github.com/TheThunda01/colombia-dengue-atlas/blob/main/docs/sources.md).
 
-## AI assistance
-
-Implementation, source inspection, and software review used AI assistance.
-Independent checks here mean separate computational implementations/reviews,
-not independent human epidemiological validation. A domain expert should review
-definitions and fitness for use before extending this demonstration to research
-claims or operational decisions.
+The [build record](https://github.com/TheThunda01/colombia-dengue-atlas/blob/main/reports/build_validation.json)
+lists SHA-256 fingerprints for the six processed files and the browser data.
+The separate computations check the same source snapshot. They cannot establish
+how well the surveillance system captured infections. Research or operational
+use requires a separate assessment of case definitions and reporting coverage.

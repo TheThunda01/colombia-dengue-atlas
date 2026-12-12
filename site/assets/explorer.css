@@ -61,3 +61,23 @@
   #atlas .availability-panel { padding: 1rem; }
   #atlas .table-scroll { max-height: 420px; }
 }
+
+.explore-head { flex-wrap: wrap; gap: .65rem 1.5rem; margin: 0 0 1rem; }
+.explore-head h1 { margin: .3rem 0 .4rem; }
+.view-links { display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
+.view-links a { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 650; font-size: .94rem; }
+#filters, #map-title, #time-title, #table-title { scroll-margin-top: 6rem; }
+#rate-calculation { border-top: 1px solid #c2d7d1; padding-top: .7rem; color: #235353; font-variant-numeric: tabular-nums; }
+@media (max-width: 650px) {
+  .explore-head { align-items: stretch; gap: .25rem; }
+  .view-links { gap: 0 .9rem; }
+  .view-links a { min-height: 2.75rem; font-size: .875rem; }
+  .selection-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; margin-top: .6rem; }
+  .selection-values > div { display: flex; flex-direction: column; justify-content: space-between; }
+  #selected-rate { grid-column: 1/-1; }
+  #selected-rate[hidden] { display: none; }
+  .selection-values dd { font-size: clamp(1.15rem, 5.8vw, 1.55rem); overflow-wrap: anywhere; }
+  .selection-summary > p { font-size: .89rem; margin-top: .7rem; }
+  .example-links { column-gap: .7rem; }
+  .explore-head p { font-size: .95rem; }
+}

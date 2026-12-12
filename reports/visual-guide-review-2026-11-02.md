@@ -49,13 +49,13 @@ screenshots were inspected for reading order and overflow. The guide's long-page
 capture was checked against actual DOM content and viewport captures rather than
 interpreted as a source of scientific evidence.
 
-A separate AI code review found a breakpoint focus loss: a full page redraw
-replaced focused map/ranking controls. The breakpoint handler now redraws only
+Resizing the page across a layout breakpoint initially replaced the focused
+map or ranking control. The breakpoint handler now redraws only
 the plots; browser checks verified focus in both resize directions. Review also
 identified the risk of mixing new SVG with older exports and Windows/Linux line
 ending differences. The verified-bundle path, staged native exports, and explicit
-LF SVG output address those cases. Independent here means a separate AI review
-and computational checks, not independent human epidemiological validation.
+LF SVG output address those cases. The checks covered the code and computed
+outputs. No independent epidemiological assessment took place.
 
 ## Publication evidence
 

@@ -98,10 +98,15 @@ function renderMap() {
     const f = val(d) / max;
     return `rgb(${Math.round(229 - 207 * f)},${Math.round(241 - 134 * f)},${Math.round(237 - 125 * f)})`;
   };
+  const rateUnit = state.start === state.end ? "per 100,000 residents" : "per 100,000 residents (mean across years)";
+  const describe = (d) => {
+    if (val(d) === null) return "No data for this selection";
+    return rate ? `${dec(d.rate)} ${rateUnit}` : `${fmt(d.cases)} recorded cases`;
+  };
   const paths = map
     .map(
       (d) =>
-        `<path class="department-shape${d.code === state.department ? " selected" : ""}" data-code="${d.code}" d="${d.path}" fill="${fill(d)}" tabindex="0" role="button" aria-label="${escape(d.name)}, ${rate ? dec(val(d)) : fmt(val(d))}${rate ? " per 100,000 (mean)" : " recorded cases"}" aria-pressed="${d.code === state.department}"><title>${escape(d.name)}: ${rate ? dec(val(d)) : fmt(val(d))}; ${d.present}/${d.expected} week cells present</title></path>`,
+        `<path class="department-shape${d.code === state.department ? " selected" : ""}" data-code="${d.code}" d="${d.path}" fill="${fill(d)}" tabindex="0" role="button" aria-label="${escape(d.name)}, ${describe(d)}, ${d.present} of ${d.expected} weeks with records" aria-pressed="${d.code === state.department}"><title>${escape(d.name)}: ${rate ? dec(val(d)) : fmt(val(d))}; ${d.present}/${d.expected} week cells present</title></path>`,
     )
     .join("");
   const dots = rate
@@ -133,11 +138,7 @@ function renderMap() {
     ? `<div class="rate-legend"><div class="rate-gradient"></div><div class="legend-endpoints"><span>0</span><span>${dec(max)}</span></div><span>Recorded cases per 100,000 residents</span></div>${missingKey}<p class="legend-note">Fixed color scale for event ${state.event}, 2019–2022. Colors stay comparable when you change the period.</p>`
     : `${map.some((d) => d.cases !== null) ? `<span class="legend-key"><svg width="50" height="50" aria-hidden="true"><circle cx="25" cy="25" r="24" fill="#166b70" fill-opacity=".58"/></svg>${fmt(max)} cases</span><span class="legend-key"><svg width="26" height="50" aria-hidden="true"><circle cx="13" cy="25" r="12" fill="#166b70" fill-opacity=".58"/></svg>${dec(max / 4)} cases</span>` : "<span>No recorded values in this period.</span>"}${missingKey}<p class="legend-note">Circle area represents count. Symbol sizes rescale for the current period.</p>`;
   const focused = map.find((d) => d.code === state.department);
-  let focusedValue = "No data for this selection";
-  if (focused && val(focused) !== null) {
-    const rateLabel = state.start === state.end ? "per 100,000 residents" : "per 100,000 residents (mean across years)";
-    focusedValue = rate ? `${dec(focused.rate)} ${rateLabel}` : `${fmt(focused.cases)} recorded cases`;
-  }
+  const focusedValue = focused ? describe(focused) : "";
   $("map-detail").innerHTML = focused
     ? `<strong>${escape(focused.name)}</strong><span>${focusedValue}</span><span>${fmt(focused.present)} of ${fmt(focused.expected)} department-week cells have source rows. ${focused.present < focused.expected ? "Absent cells remain missing." : "Row availability does not establish complete case capture."}</span>`
     : "<strong>Select a department</strong><span>Use the map or ranking to see its value and source-row availability here.</span>";
@@ -186,8 +187,12 @@ async function renderPlots() {
   const context = `${name} · ${event} · ${years} · Weeks ${state.first}–${state.last}.`;
   const peak = series.reduce((best, row) =>
     row.cases !== null && (best === null || row.cases > best.cases) ? row : best, null);
+  const peaks = peak ? series.filter((row) => row.cases === peak.cases) : [];
+  const when = peaks.length <= 3
+    ? peaks.map((row) => row.label).join(", ")
+    : `${peaks.length} weeks tied`;
   const peakNote = peak
-    ? ` The highest available weekly total was ${fmt(peak.cases)} (${peak.label}).`
+    ? ` The highest available weekly total was ${fmt(peak.cases)} (${when}).`
     : "";
   $("time-description").textContent = context + peakNote;
   $("season-description").textContent = context;
@@ -341,8 +346,18 @@ function renderTable() {
   $("kpi-cases").textContent = fmt(total);
   $("kpi-availability").textContent = `${fmt(present)} / ${fmt(expected)}`;
   const singleYear = state.department !== "all" && state.start === state.end && rowCount === 1;
+  $("availability-label").textContent = state.department === "all"
+    ? "Department-weeks with records" : "Weeks with records";
   $("selected-rate").hidden = !singleYear;
   $("kpi-rate").textContent = singleYear ? dec(latestSummary[0].cases_per_100k) : "";
+  const denominator = singleYear ? latestSummary[0].population_total : null;
+  const calculation = $("rate-calculation");
+  calculation.hidden = !denominator;
+  calculation.textContent = denominator
+    ? total === null
+      ? `DANE population: ${fmt(denominator)} residents. Without a case count, the rate is unknown.`
+      : `${fmt(total)} recorded cases ÷ ${fmt(denominator)} residents × 100,000 = ${dec(latestSummary[0].cases_per_100k)} per 100,000. DANE supplies the total population for ${state.start}.`
+    : "";
   let interpretation;
   if (!expected) {
     interpretation = "The selected years and weeks contain no valid observation period.";

@@ -9,9 +9,15 @@ page-layout: full
 <header class="explore-head">
   <div>
     <h1>Explore reported dengue in Colombia</h1>
-    <p>Compare recorded cases with the weeks that contributed data. The historical extract covers 2019–2022.</p>
+    <p>Check which weeks contributed to each count, 2019–2022.</p>
   </div>
-  <a href="methods.html" class="text-link">Methods</a>
+  <nav class="view-links" aria-label="Jump to an Atlas view">
+    <a href="#filters">Filters</a>
+    <a href="#map-title">Map</a>
+    <a href="#time-title">Weeks</a>
+    <a href="#table-title">Table and CSV</a>
+    <a href="methods.html">Methods</a>
+  </nav>
 </header>
 <noscript><p class="notice">Enable JavaScript to explore the map. The <a href="figures.html">static figures</a> and <a href="data.html">source tables</a> are also available.</p></noscript>
 <div id="app-error" class="notice" role="alert" hidden></div>
@@ -30,10 +36,11 @@ page-layout: full
     </div>
     <dl class="selection-values">
       <div><dt>Recorded cases</dt><dd id="kpi-cases">—</dd></div>
-      <div><dt>Department-weeks with records</dt><dd id="kpi-availability">—</dd></div>
+      <div><dt id="availability-label">Department-weeks with records</dt><dd id="kpi-availability">—</dd></div>
       <div id="selected-rate" hidden><dt>Cases per 100,000 residents</dt><dd id="kpi-rate">—</dd></div>
     </dl>
     <p id="scope-note"></p>
+    <p id="rate-calculation" hidden></p>
   </section>
 
   <form id="filters" class="filters" aria-label="Atlas filters">

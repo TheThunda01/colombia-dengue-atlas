@@ -693,3 +693,16 @@ body:has(.hero) #title-block-header {
   #annual-availability li > span:last-child { text-align: right; }
   .availability-track { grid-row: 2; grid-column: 1 / -1; }
 }
+
+/* Quarto centers the brand between two controls even when search is off. */
+@media (max-width: 650px) {
+  .navbar .navbar-brand-container { min-width: 0; max-width: calc(100% - 3.6rem); }
+  .navbar .navbar-brand {
+    font-size: clamp(.94rem, 4.4vw, 1.1rem);
+    line-height: 1.2;
+    margin: 0;
+    white-space: normal;
+    overflow: visible;
+  }
+  .navbar .navbar-title { white-space: normal; }
+}
