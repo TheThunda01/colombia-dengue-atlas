@@ -5,37 +5,27 @@ toc: true
 
 ## Four maps, one scale
 
-Compare annual dengue event-210 observations using the same population-normalized
-color scale in every panel. The scale runs from zero to 2,500, rounded above the
-largest available department-year value. Hatched geography has no usable value.
+Each map shows recorded dengue cases (event 210) per 100,000 residents. All four use the same scale from zero to 2,500. Hatching marks missing data.
 
-![Four Colombia maps for 2019, 2020, 2021, and 2022 showing recorded dengue cases per 100,000 total residents on one shared linear scale. Bogotá D.C. is hatched as unavailable. Each panel states its source-row availability.](figures/map-comparison.svg)
+![The highest value in the four maps was in Amazonas in 2019, with 2,194 recorded cases per 100,000 residents.](figures/map-comparison.svg){fig-alt="Four maps of Colombia. The highest available value was in Amazonas in 2019, Valle del Cauca in 2020, Amazonas in 2021 and Casanare in 2022. Bogotá is hatched in all four years because its case counts are unavailable."}
 
 [Editable SVG](figures/map-comparison.svg) · [High-resolution PNG](figures/map-comparison.png) · [Vector PDF](figures/map-comparison.pdf) · [All 132 department-year values (CSV)](data/map_comparison.csv)
 
-These are sums of available records divided by each year's DANE total population,
-not official incidence per population at risk. Missing weeks are not replaced
-with zeros. The CSV preserves their presence/absence counts for each department
-and year. The figure's availability notes describe this extract, not complete
-case ascertainment. The fixed MGN2025 map provides a common reference geography;
-it is not a reconstruction of historical boundaries.
+The map divides each department’s recorded cases by its total DANE population for that year and multiplies by 100,000. It cannot tell us the incidence among residents at risk. The CSV lists weeks with and without records for each department. A week with records can still miss cases. All panels use the MGN2025 boundaries to keep the geography constant.
 
-Python and GeoPandas prepare the values and geometry; Matplotlib creates editable
+Python and GeoPandas prepare the values and geometry. Matplotlib creates editable
 SVG artwork. Inkscape exports the release's PNG and PDF from that SVG. The
 [build guide](build-guide.qmd) explains the code and the
 [software guide](tools.qmd) explains that choice.
 
 ## The weekly comparison
 
-![Weekly dengue event-210 counts in four year panels with the same zero-based vertical scale.](figures/weekly-comparison.svg)
+![The largest weekly sum was 3,664 recorded cases in week 6 of 2020. All panels use the same vertical scale.](figures/weekly-comparison.svg){fig-alt="Weekly sums of dengue records by year. The highest weeks were week 27 in 2019, week 6 in 2020, week 46 in 2021 and week 49 in 2022."}
 
-[SVG](figures/weekly-comparison.svg) · [PNG](figures/weekly-comparison.png) · [PDF](figures/weekly-comparison.pdf) · [Weekly source panel (CSV)](data/surveillance_weekly.csv)
+[Weekly chart (SVG)](figures/weekly-comparison.svg) · [Weekly chart (PNG)](figures/weekly-comparison.png) · [Weekly chart (PDF)](figures/weekly-comparison.pdf) · [Weekly source panel (CSV)](data/surveillance_weekly.csv)
 
-Each panel sums available department records. The explorer exposes the underlying
-source-row availability and lets you focus on one department or selected weeks.
-Both figures use the same pinned INS and DANE inputs. INS-derived values retain
-CC BY-SA 4.0; preserve the source attribution and the
-[data reuse terms](https://github.com/TheThunda01/colombia-dengue-atlas/blob/main/DATA_LICENSE.md)
-when reusing an image or table.
+Each panel sums the available department records. [Check which weeks have records](explore.qmd) before comparing years or departments.
+
+The figures draw on the archived INS surveillance records. The maps also use DANE population and boundary data. INS-derived values retain CC BY-SA 4.0. Preserve the source attribution and follow the [data reuse terms](https://github.com/TheThunda01/colombia-dengue-atlas/blob/main/DATA_LICENSE.md) when reusing an image or table.
 
 [Open the explorer →](explore.qmd) · [Methods and interpretation](methods.qmd)

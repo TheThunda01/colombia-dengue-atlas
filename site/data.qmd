@@ -1,6 +1,9 @@
 ---
 title: "Data, coverage & sources"
 toc: true
+toc-depth: 3
+include-in-header:
+  text: '<script src="assets/table-scroll.js" defer></script>'
 ---
 
 ## Download the pinned release data
@@ -13,9 +16,9 @@ toc: true
 [Reusable figures](figures.qmd)
 
 For a filtered download, use the [explorer](explore.qmd). These full-panel
-downloads retain missing cells; they are not a complete case-capture claim.
+downloads keep missing cells visible. A week with records can still miss cases.
 
-Tables scroll horizontally on narrow screens.
+On a narrow screen, swipe across wide tables or press Tab to focus a table and use the left and right arrow keys.
 
 ## Snapshot checks
 
@@ -36,26 +39,38 @@ display(Markdown('\n'.join(lines)))
 ```
 
 Counts above sum the mapped department records. Foreign and unknown geography
-are excluded; Bogotá has no source rows. Event categories remain separate.
+are excluded. Bogotá has no source rows. Event categories remain separate.
 
-## Source register
+## Source register and deliberate refresh {#source-register}
 
+::: {.source-note parent-level="2"}
 {{< include ../docs/sources.md >}}
+:::
 
-## Field definitions
+## Field definitions and data dictionary {#field-definitions}
 
+::: {.source-note parent-level="2"}
 {{< include ../docs/data-dictionary.md >}}
+:::
 
 ## Source-specific inspection notes
 
+Use the INS notes to interpret reported cases, the DANE notes to check population denominators and boundaries, and the PAHO assessment to see which comparisons the available data support.
+
 ### INS surveillance
 
+::: {.source-note parent-level="3"}
 {{< include ../docs/ins-source.md >}}
+:::
 
 ### DANE population and boundaries
 
+::: {.source-note parent-level="3"}
 {{< include ../docs/dane-source.md >}}
+:::
 
 ### PAHO feasibility assessment
 
+::: {.source-note parent-level="3"}
 {{< include ../docs/paho-source-assessment.md >}}
+:::

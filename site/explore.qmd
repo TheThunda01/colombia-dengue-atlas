@@ -1,6 +1,5 @@
 ---
-title: "Explore the atlas"
-title-block-style: none
+pagetitle: "Explore reported dengue"
 page-layout: full
 ---
 
