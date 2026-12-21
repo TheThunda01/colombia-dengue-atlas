@@ -1,6 +1,7 @@
 import {
   defaults,
   readState,
+  stateQuery,
   selectedRows,
   summaries,
   annualAvailability,
@@ -50,10 +51,30 @@ let data,
 function setControls() {
   for (const [k, id] of Object.entries(bindings)) $(id).value = state[k];
 }
-function stateUrl() {
-  const p = new URLSearchParams();
-  for (const [k, v] of Object.entries(state)) p.set(k, v);
-  return "?" + p;
+let copyRequest = 0;
+function clearViewLink() {
+  copyRequest++;
+  $("link-status").textContent = "";
+  $("manual-copy").hidden = true;
+  $("view-url").value = "";
+}
+
+async function copyView() {
+  clearViewLink();
+  const request = copyRequest;
+  const link = new URL(stateQuery(state), location.href).href;
+  try {
+    await navigator.clipboard.writeText(link);
+    if (request === copyRequest) $("link-status").textContent = "Link copied.";
+  } catch {
+    // Clipboard permissions can change after the filters have already changed.
+    if (request !== copyRequest) return;
+    $("link-status").textContent = "Copy the selected link below.";
+    $("manual-copy").hidden = false;
+    $("view-url").value = link;
+    $("view-url").focus();
+    $("view-url").select();
+  }
 }
 function selectDepartment(code) {
   const active = document.activeElement;
@@ -61,7 +82,7 @@ function selectDepartment(code) {
   const fromRanking = active?.matches("#rank-table button");
   state.department = code;
   setControls();
-  history.pushState(null, "", stateUrl());
+  history.pushState(null, "", stateQuery(state));
   render();
   if (fromMap || fromRanking) {
     const container = fromMap ? $("map-container") : $("rank-table");
@@ -374,6 +395,7 @@ function renderTable() {
 }
 async function render() {
   const current = ++renderToken;
+  clearViewLink();
   $("atlas").setAttribute("aria-busy", "true");
   const name =
     state.department === "all"
@@ -429,9 +451,12 @@ async function boot() {
         data.departments.map((d) => d.code),
       );
       setControls();
-      history.pushState(null, "", stateUrl());
+      history.pushState(null, "", stateQuery(state));
       render();
     });
+  $("copy-view").disabled = false;
+  $("copy-view").addEventListener("click", copyView);
+  $("view-url").addEventListener("click", (event) => event.target.select());
   $("reset").addEventListener("click", () => {
     state = { ...defaults };
     setControls();

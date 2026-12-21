@@ -109,7 +109,34 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         checks.append('Rate legend endpoints and gradient stay fixed after department, year and week filters change')
         for r in rows:
             if r['cases']:assert abs(float(r['cases_per_100k'])-int(r['cases'])/int(r['population_total'])*100000)<1e-9
-        saved_url=page.url;page.reload(wait_until='domcontentloaded');ready();assert page.locator('#department').input_value()=='08' and page.locator('#week-start').input_value()=='10'
+        saved_url = page.url
+        # Exercise both browser responses without changing the user's clipboard.
+        page.evaluate("""() => Object.defineProperty(navigator, 'clipboard', {
+            configurable: true, value: {writeText: async value => { window.copiedView = value; }}
+        })""")
+        page.locator('#copy-view').press('Enter')
+        page.wait_for_function("document.getElementById('link-status').textContent === 'Link copied.'")
+        assert page.evaluate('window.copiedView') == saved_url
+        assert page.locator('#manual-copy').is_hidden()
+        page.evaluate("""() => { navigator.clipboard.writeText = async () => {
+            throw new DOMException('Denied', 'NotAllowedError');
+        }; }""")
+        page.locator('#copy-view').click()
+        fallback = page.locator('#view-url')
+        fallback.wait_for(state='visible')
+        assert fallback.input_value() == saved_url
+        assert fallback.evaluate('(el) => document.activeElement === el && el.selectionStart === 0 && el.selectionEnd === el.value.length')
+        select('metric', 'cases')
+        assert fallback.is_hidden() and fallback.input_value() == ''
+        assert page.locator('#link-status').inner_text() == ''
+        page.goto(saved_url, wait_until='domcontentloaded')
+        ready()
+        assert page.locator('#department').input_value() == '08' and page.locator('#week-start').input_value() == '10'
+        assert page.locator('#metric').input_value() == 'rate'
+        page.reload(wait_until='domcontentloaded')
+        ready()
+        assert page.url == saved_url
+        checks.append('Copy link preserves selection, supports manual copying and clears stale links when filters change')
         checks.append('Department/year/week/rate filters, persisted URL, timeline and seasonal series agree with both CSV exports and year-specific rate arithmetic')
         page.locator('#map-container path[data-code="11"]').focus();page.keyboard.press('Enter');ready()
         assert page.locator('#department').input_value()=='11' and page.locator('#kpi-cases').inner_text()=='No data'
@@ -330,7 +357,7 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         browser.close()
     report={'checked_at_utc':datetime.now(timezone.utc).isoformat(),'url':url,'browser_channel':channel or 'chromium',
             'checks':checks,'page_errors':errors,'http_errors':failed,'passed':True,
-            'visual_review':'Screenshot review is documented in reports/visual-guide-review-2026-11-02.md.'}
+            'visual_review':'Screenshots require separate visual review. The November 2026 review in reports/visual-guide-review-2026-11-02.md applies to that earlier build.'}
     (ROOT/'reports'/report_name).write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2))
 

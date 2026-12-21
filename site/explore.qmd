@@ -41,6 +41,14 @@ page-layout: full
     </dl>
     <p id="scope-note"></p>
     <p id="rate-calculation" hidden></p>
+    <div class="view-share">
+      <button type="button" id="copy-view" class="secondary-button" disabled>Copy link to this view</button>
+      <span id="link-status" role="status"></span>
+      <div id="manual-copy" hidden>
+        <label for="view-url">Link to this selection</label>
+        <input id="view-url" type="text" readonly spellcheck="false" autocomplete="off">
+      </div>
+    </div>
   </section>
 
   <form id="filters" class="filters" aria-label="Atlas filters">
