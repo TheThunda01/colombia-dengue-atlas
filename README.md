@@ -15,6 +15,10 @@ Why is Bogotá hatched on the map? In 2019, Colombia’s National Institute of H
 
 The rate uses Antioquia’s total population of 6,518,070. A week counts as observed if at least one source row contributes. That tells us what the extract contains. It cannot tell us whether every municipality reported or every infection was detected. [Worked calculation](docs/practical-use.md) · [Department-year table](data/processed/map_comparison.csv)
 
+### Which weeks change the comparison?
+
+Putumayo recorded 21 fewer dengue cases in 2021 than in 2020. Across weeks 1–52 of each year it recorded 7 more. Week 53 of 2020 accounts for the difference. Try all 33 geographic units, both events and six year pairs in the [week comparison](https://thethunda01.github.io/colombia-dengue-atlas/weeks.html) or [la versión en español](https://thethunda01.github.io/colombia-dengue-atlas/semanas.html). The [study](studies/common-weeks) explains why shared weeks select for reported cases and cannot measure completeness.
+
 ### Save a filtered view
 
 Choose **Copy link to this view** in the selection summary. The link preserves the geographic focus, INS event, year range, week range and map measure. If the browser blocks clipboard access, copy the selected URL from the field that appears. Opening the link restores the filters on the atlas. Use the CSV downloads to keep a copy of the values.

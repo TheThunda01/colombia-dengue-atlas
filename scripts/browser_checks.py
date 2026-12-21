@@ -12,6 +12,11 @@ import xml.etree.ElementTree as ET
 
 from playwright.sync_api import sync_playwright
 
+if __package__:
+    from .check_week_views import check_week_views
+else:
+    from check_week_views import check_week_views
+
 ROOT=Path(__file__).resolve().parents[1]
 # Use the operating system CA store for Playwright's Node-side link requests.
 # Certificate verification remains enabled (also works behind managed proxies).
@@ -363,6 +368,7 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
             assert page.locator('#kpi-availability').inner_text() == weeks
             assert page.locator('#kpi-rate').inner_text() == rate
         checks.append('Spanish overview shows the four mapped totals and links to the two matching 2019 selections')
+        check_week_views(page, context, url, checks)
         # Verify a visible failure state using a separate page with deliberate network failure.
         offline=context.new_page();offline.route('**/data/atlas.json',lambda route:route.abort())
         offline.goto(urljoin(url,'explore.html'),wait_until='domcontentloaded');offline.locator('#app-error').wait_for(state='visible')

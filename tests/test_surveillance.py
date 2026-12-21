@@ -236,3 +236,41 @@ def test_source_risks_fail_closed(synthetic_source, tmp_path, mutation, message)
         update_fixture_manifest(synthetic_source)
     with pytest.raises(ValueError, match=message):
         build(synthetic_source, tmp_path / "should-not-be-published")
+
+
+def test_all_year_pairs_against_raw_municipal_rows(source_db):
+    """Build all three contrasts from the raw records with independent SQL."""
+    source_db.execute(
+        "CREATE TEMP TABLE weekly AS "
+        "SELECT year,week,dept,event,SUM(cases) AS n FROM source "
+        "WHERE dept NOT IN(0,1) GROUP BY year,week,dept,event"
+    )
+    source_db.execute("CREATE INDEX by_unit ON weekly(dept,event,year,week)")
+    with (ROOT / "site/data/week-pairs.tsv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    assert len(rows) == 396
+    for row in rows:
+        dept, event, y1, y2 = (int(row[k]) for k in (
+            "department_code", "event_code", "year_a", "year_b"
+        ))
+        for year, side in [(y1, "a"), (y2, "b")]:
+            total, first52, count = source_db.execute(
+                "SELECT SUM(n), SUM(CASE WHEN week<=52 THEN n END), COUNT(*) "
+                "FROM weekly WHERE dept=? AND event=? AND year=?",
+                (dept, event, year),
+            ).fetchone()
+            assert row["all_" + side] == ("" if total is None else str(total))
+            assert row["first52_" + side] == ("" if first52 is None else str(first52))
+            assert int(row["n_" + side]) == count
+        a, b, weeks = source_db.execute(
+            "SELECT SUM(a.n),SUM(b.n),COUNT(*) FROM weekly a JOIN weekly b "
+            "USING(dept,event,week) WHERE a.dept=? AND a.event=? AND a.year=? AND b.year=?",
+            (dept, event, y1, y2),
+        ).fetchone()
+        assert row["shared_a"] == ("" if a is None else str(a))
+        assert row["shared_b"] == ("" if b is None else str(b))
+        assert int(row["n_shared"]) == weeks
+        for rule in ("all", "first52", "shared"):
+            left, right = row[rule + "_a"], row[rule + "_b"]
+            delta = str(int(right) - int(left)) if left and right else ""
+            assert row["delta_" + rule] == delta
