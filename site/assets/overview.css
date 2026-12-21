@@ -1,5 +1,3 @@
-/* The hero supplies this page's visible h1. Keep the document title for navigation. */
-#title-block-header { display: none; }
 .atlas-overview {
   --overview-line: #cbd7d1;
   --overview-field: #f2f4ec;

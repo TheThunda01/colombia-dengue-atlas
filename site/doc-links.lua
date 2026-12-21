@@ -27,6 +27,25 @@ function Link(link)
   return link
 end
 
+-- Source notes are standalone documents on GitHub. In the shared data page,
+-- keep their original anchors and nest each subsection under its page heading.
+function Div(note)
+  if not note.classes:includes("source-note") then return end
+  local depth = tonumber(note.attributes["parent-level"])
+  local title = note.content[1]
+  assert(depth == 2 or depth == 3, "A source note needs a parent heading level")
+  assert(title and title.t == "Header" and title.level == 1, "A source note needs its own title")
+  note.identifier = title.identifier
+  note.attributes["parent-level"] = nil
+  table.remove(note.content, 1)
+  return note:walk({
+    Header = function(heading)
+      heading.level = heading.level + depth - 1
+      return heading
+    end
+  })
+end
+
 function Pandoc(doc)
   -- The include keeps its H1 for GitHub; Quarto already renders the page title.
   if doc.meta["strip-doc-title"] then

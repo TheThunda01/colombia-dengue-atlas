@@ -240,9 +240,23 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
         navigation={};checked_links=set();figure_downloads=set()
         for name in document_pages:
             resp=page.goto(urljoin(url,name),wait_until='domcontentloaded');assert resp.status==200
-            assert page.locator('h1').count()>0
+            assert page.locator('h1').count() == 1, name
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),name
-            if name=='data.html':assert '122,992' in page.locator('main').inner_text()
+            if name == 'data.html':
+                assert '122,992' in page.locator('main').inner_text()
+                table = page.locator('#snapshot-checks table')
+                page.set_viewport_size({'width': 320, 'height': 844})
+                page.wait_for_function("""() => {
+                    const tables = [...document.querySelectorAll('main table')];
+                    return tables.every(t => (t.scrollWidth > t.clientWidth) === (t.tabIndex === 0));
+                }""")
+                assert table.evaluate('t => t.tabIndex === 0')
+                table.focus()
+                page.keyboard.press('ArrowRight')
+                page.wait_for_function("document.querySelector('#snapshot-checks table').scrollLeft > 0")
+                page.set_viewport_size({'width': 1440, 'height': 1000})
+                page.wait_for_function("!document.querySelector('#snapshot-checks table').hasAttribute('tabindex')")
+                checks.append('Wide source tables support arrow keys and leave the tab order when they fit')
             if name in ['index.html','figures.html']:
                 page.wait_for_function("Array.from(document.querySelectorAll('img')).every(i=>i.complete&&i.naturalWidth>0)")
                 page.screenshot(path=str(screenshots/('overview.png' if name=='index.html' else 'figures.png')),full_page=True)
@@ -274,7 +288,7 @@ def run(url: str, channel: str|None, report_name: str, screenshot_dir: str|None=
                     page.locator('pre').filter(has_text='export function selectedRows').scroll_into_view_if_needed()
                     page.screenshot(path=str(screenshots/'build-guide-code-mobile.png'))
                 page.set_viewport_size({'width':1440,'height':1000})
-        checks.append('Overview, methods, data and same-site links return200; executed Python source table and exported figure load')
+        checks.append('Documentation links return 200 and the snapshot table and exported figures load')
         # Every documentation page must be discoverable from the overview, not just exist.
         reachable={urljoin(url,'index.html')};pending=['index.html']
         while pending:

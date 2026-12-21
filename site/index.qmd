@@ -1,6 +1,5 @@
 ---
-title: "Colombia Dengue Surveillance Atlas"
-title-block-style: none
+pagetitle: "Colombia Dengue Atlas"
 page-layout: full
 filters:
   - overview.lua
