@@ -54,6 +54,29 @@
 #atlas .table-scroll tbody th { white-space: normal; min-width: 8rem; }
 #atlas .plot:has(.empty-state) { height: auto; }
 #atlas .chart-section h2, #atlas .map-panel h2 { margin-top: 0; }
+.view-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .65rem 1rem;
+  margin-top: 1rem;
+  font-size: .9rem;
+}
+#copy-view { min-height: 44px; font-size: inherit; }
+#link-status { color: var(--teal); font-weight: 600; }
+#manual-copy { flex-basis: 100%; min-width: 0; }
+#manual-copy label { display: block; font-weight: 600; margin-bottom: .3rem; }
+#view-url {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: .65rem;
+  font-size: 1rem;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--teal);
+  border-radius: 5px;
+}
 @media (max-width: 650px) {
   .selection-values { gap: .8rem 1.5rem; }
   .selection-values dt { font-size: .78rem; }

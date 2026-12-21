@@ -12,7 +12,7 @@ format:
 
 En Antioquia, los registros suman **4.980 casos de dengue** en 2019. Según el Departamento Administrativo Nacional de Estadística (DANE), ese año el departamento tenía **6.518.070 habitantes**. Al dividir los casos registrados por la población total y multiplicar por 100.000, se obtienen **76,4 casos por cada 100.000 habitantes**. Para Bogotá se conoce la población, pero faltan los datos de casos para hacer ese cálculo.
 
-Puede abrir el explorador con el mismo evento y las mismas semanas para ambos lugares. Los controles están en inglés.
+Puede abrir el explorador con el mismo evento y las mismas semanas para ambos lugares. Los controles están en inglés. Para guardar la selección, pulse **Copy link to this view**. El enlace conserva el lugar, el evento, los años, las semanas y la medida del mapa. Si el navegador bloquea el acceso al portapapeles, copie el enlace del campo que aparece.
 
 - [Ver Antioquia en 2019](explore.html?department=05&event=210&start=2019&end=2019&first=1&last=52&metric=rate)
 - [Ver Bogotá en 2019](explore.html?department=11&event=210&start=2019&end=2019&first=1&last=52&metric=rate)

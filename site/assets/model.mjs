@@ -23,6 +23,13 @@ export function readState(search, departments) {
   if (!["cases", "rate"].includes(s.metric)) s.metric = "cases";
   return s;
 }
+// Only the seven validated filters belong in a saved view.
+export function stateQuery(state) {
+  const params = new URLSearchParams();
+  for (const key of Object.keys(defaults)) params.set(key, state[key]);
+  return "?" + params.toString();
+}
+
 export function sumPresent(values) {
   const present = values.filter((v) => v !== null && Number.isFinite(v));
   return present.length ? present.reduce((a, b) => a + b, 0) : null;

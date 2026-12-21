@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   defaults,
   readState,
+  stateQuery,
   sumPresent,
   selectedRows,
   summaries,
@@ -392,4 +393,20 @@ test("annual availability uses selected cells, including absent rows and the sou
     assert.equal(year.expected, rows.length);
     assert.equal(year.present, rows.filter((r) => r.cases !== null).length);
   }
+});
+
+test("a view link preserves all filters, leading zeros and the project path", () => {
+  for (const metric of ["cases", "rate"]) {
+    const filters = {
+      department: "05", event: "220", start: 2020, end: 2021,
+      first: 12, last: 53, metric,
+    };
+    const base = "https://example.org/atlas/explore.html?extra=1#map-title";
+    const url = new URL(stateQuery({ ...filters, extra: "omit" }), base);
+    assert.equal(url.pathname, "/atlas/explore.html");
+    assert.equal(url.hash, "");
+    assert.deepEqual([...url.searchParams.keys()], Object.keys(defaults));
+    assert.deepEqual(readState(url.search, ["05"]), filters);
+  }
+  assert.deepEqual(readState(stateQuery(defaults), []), defaults);
 });
