@@ -48,6 +48,8 @@ format:
   html:
     theme: cosmo
     css: assets/styles.css
+    include-in-header:
+      text: '<script src="assets/table-scroll.js" defer></script>'
     toc: false
     anchor-sections: false
     lang: en
