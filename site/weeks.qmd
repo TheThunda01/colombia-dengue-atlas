@@ -1,0 +1,96 @@
+---
+pagetitle: "Which weeks change the comparison?"
+page-layout: full
+lang: en
+format:
+  html:
+    lang: en
+include-in-header:
+  text: '<link rel="stylesheet" href="assets/week-pairs.css">'
+---
+
+```{=html}
+<article id="week-study" lang="en">
+  <header class="wp-header">
+    <div class="wp-top">
+      <span>Colombia · 2019–2022</span>
+      <a id="wp-language" href="semanas.html" lang="es" hreflang="es">Español</a>
+    </div>
+    <h1>Which weeks change the comparison?</h1>
+    <p>Compare recorded dengue cases across two years. See how the difference changes when you count only weeks with records in both years.</p>
+  </header>
+  <p id="wp-note" role="status" hidden></p>
+  <noscript><p>The interactive view requires JavaScript. The worked examples and download below are available without it.</p></noscript>
+  <div id="wp-interactive" hidden>
+    <div class="wp-filters">
+      <label for="wp-area">Department<select id="wp-area"></select></label>
+      <label for="wp-event">Event
+        <select id="wp-event">
+          <option value="210">Dengue</option>
+          <option value="220">Severe dengue</option>
+        </select>
+      </label>
+      <label for="wp-years">Years<select id="wp-years"></select></label>
+    </div>
+    <div class="wp-examples">
+      <span>Examples</span>
+      <a href="weeks.html?department=86&amp;event=210&amp;years=2020-2021" data-example="86">Extra week</a>
+      <a href="weeks.html?department=66&amp;event=210&amp;years=2021-2022" data-example="66">Partial overlap</a>
+      <a href="weeks.html?department=11&amp;event=210&amp;years=2020-2021" data-example="11">No records</a>
+    </div>
+    <div class="wp-outcome" aria-live="polite" aria-atomic="true">
+      <h2 id="wp-title"></h2>
+      <p id="wp-result"></p>
+    </div>
+    <table class="wp-table" aria-labelledby="wp-title">
+      <thead><tr>
+        <th scope="col">Recorded cases</th>
+        <th scope="col" id="wp-y1"></th><th scope="col" id="wp-y2"></th>
+        <th scope="col">Change</th>
+      </tr></thead>
+      <tbody>
+        <tr data-rule="all"><th scope="row">All recorded weeks</th><td></td><td></td><td></td></tr>
+        <tr data-rule="first52"><th scope="row">Weeks 1–52</th><td></td><td></td><td></td></tr>
+        <tr data-rule="shared"><th scope="row">Shared weeks only</th><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="wp-legend-note">Change is the later count minus the earlier count. A dash means there is no count for that selection.</p>
+    <h3 id="wp-week-title">Epidemiological weeks</h3>
+    <div class="wp-key">
+      <span><i class="wp-both"></i>Both years</span>
+      <span><i class="wp-only"></i>This year only</span>
+      <span><i class="wp-empty"></i>No record</span>
+    </div>
+    <div id="wp-strip" aria-hidden="true"></div>
+    <p id="wp-coverage"></p>
+    <details>
+      <summary>List the week numbers</summary>
+      <dl id="wp-list"></dl>
+    </details>
+    <div class="wp-share">
+      <button type="button" id="wp-copy">Copy link to this comparison</button>
+      <span id="wp-message" role="status"></span>
+      <input id="wp-address" type="text" readonly hidden aria-label="Comparison URL">
+    </div>
+  </div>
+  <script src="assets/week-pairs.js" defer></script>
+</article>
+```
+
+::: {.wp-notes}
+## Two examples from event 210
+
+**Putumayo.** The recorded count fell from 1,112 in 2020 to 1,091 in 2021, a drop of 21. [Week 53 of 2020](https://www.ins.gov.co/BibliotecaDigital/2020-Boletin-epidemiologico-semana-53.pdf#page=11) contributed 28 cases. Compare weeks 1–52 of each year and the counts are 1,084 and 1,091, an increase of 7.
+
+**Risaralda.** In 2021 there were records for 48 weeks. In 2022 there were records for 42. The count fell from 118 to 100. Across the 39 weeks they shared, the count rose from 87 to 92.
+
+## Reading the results
+
+A week qualifies when at least one municipality contributes a record for the event and department of occurrence. This extract has no explicit zeros. Restricting the comparison to shared weeks selects weeks with recorded cases in both years. The number of cases missed by surveillance is unknown.
+
+In **4 of 190** dengue comparisons and **9 of 116** severe dengue comparisons with a shared week, one rule showed a rise and the other a fall. Equal counts were classified separately. The comparisons reuse data and cannot establish individual risk.
+
+[Download all 396 comparisons (TSV)](data/week-pairs.tsv) · [Weekly data (CSV)](data/surveillance_weekly.csv) · [Study methods and references](https://github.com/TheThunda01/colombia-dengue-atlas/tree/main/studies/common-weeks) · [Explore the map](explore.qmd)
+
+Source · [Instituto Nacional de Salud, Bogotá D.C., Portal de Datos Abiertos](https://www.datos.gov.co/d/4hyg-wa9d). Weekly municipal counts grouped by department, event and year. Updated 17 October 2024. Snapshot retrieved 2 November 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+:::

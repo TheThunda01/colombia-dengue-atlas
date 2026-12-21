@@ -1,0 +1,96 @@
+---
+pagetitle: "¿Qué semanas cambian la comparación?"
+page-layout: full
+lang: es
+format:
+  html:
+    lang: es
+include-in-header:
+  text: '<link rel="stylesheet" href="assets/week-pairs.css">'
+---
+
+```{=html}
+<article id="week-study" lang="es">
+  <header class="wp-header">
+    <div class="wp-top">
+      <span>Colombia · 2019–2022</span>
+      <a id="wp-language" href="weeks.html" lang="en" hreflang="en">English</a>
+    </div>
+    <h1>¿Qué semanas cambian la comparación?</h1>
+    <p>Compare los casos de dengue registrados en dos años. Observe cómo cambia la diferencia al contar solo las semanas con registros en ambos años.</p>
+  </header>
+  <p id="wp-note" role="status" hidden></p>
+  <noscript><p>La vista interactiva requiere JavaScript. Puede consultar los ejemplos y descargar los resultados a continuación.</p></noscript>
+  <div id="wp-interactive" hidden>
+    <div class="wp-filters">
+      <label for="wp-area">Departamento<select id="wp-area"></select></label>
+      <label for="wp-event">Evento
+        <select id="wp-event">
+          <option value="210">Dengue</option>
+          <option value="220">Dengue grave</option>
+        </select>
+      </label>
+      <label for="wp-years">Años<select id="wp-years"></select></label>
+    </div>
+    <div class="wp-examples">
+      <span>Ejemplos</span>
+      <a href="semanas.html?department=86&amp;event=210&amp;years=2020-2021" data-example="86">Semana adicional</a>
+      <a href="semanas.html?department=66&amp;event=210&amp;years=2021-2022" data-example="66">Coincidencia parcial</a>
+      <a href="semanas.html?department=11&amp;event=210&amp;years=2020-2021" data-example="11">Sin registros</a>
+    </div>
+    <div class="wp-outcome" aria-live="polite" aria-atomic="true">
+      <h2 id="wp-title"></h2>
+      <p id="wp-result"></p>
+    </div>
+    <table class="wp-table" aria-labelledby="wp-title">
+      <thead><tr>
+        <th scope="col">Casos registrados</th>
+        <th scope="col" id="wp-y1"></th><th scope="col" id="wp-y2"></th>
+        <th scope="col">Cambio</th>
+      </tr></thead>
+      <tbody>
+        <tr data-rule="all"><th scope="row">Todas las semanas con registros</th><td></td><td></td><td></td></tr>
+        <tr data-rule="first52"><th scope="row">Semanas 1 a 52</th><td></td><td></td><td></td></tr>
+        <tr data-rule="shared"><th scope="row">Solo semanas en común</th><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="wp-legend-note">El cambio es la cifra del segundo año menos la del primero. Una raya indica que no hay datos para esa selección.</p>
+    <h3 id="wp-week-title">Semanas epidemiológicas</h3>
+    <div class="wp-key">
+      <span><i class="wp-both"></i>Ambos años</span>
+      <span><i class="wp-only"></i>Solo este año</span>
+      <span><i class="wp-empty"></i>Sin registro</span>
+    </div>
+    <div id="wp-strip" aria-hidden="true"></div>
+    <p id="wp-coverage"></p>
+    <details>
+      <summary>Ver los números de semana</summary>
+      <dl id="wp-list"></dl>
+    </details>
+    <div class="wp-share">
+      <button type="button" id="wp-copy">Copiar enlace a esta comparación</button>
+      <span id="wp-message" role="status"></span>
+      <input id="wp-address" type="text" readonly hidden aria-label="URL de la comparación">
+    </div>
+  </div>
+  <script src="assets/week-pairs.js" defer></script>
+</article>
+```
+
+::: {.wp-notes}
+## Dos ejemplos del evento 210
+
+**Putumayo.** En 2020 se registraron 1.112 casos y en 2021, 1.091. El total bajó en 21. La [semana 53 de 2020](https://www.ins.gov.co/BibliotecaDigital/2020-Boletin-epidemiologico-semana-53.pdf#page=11) aportó 28 casos. Si se comparan las semanas 1 a 52 de cada año, los totales son 1.084 y 1.091. La diferencia pasa a ser de 7 casos más.
+
+**Risaralda.** En 2021 hubo registros en 48 semanas y en 2022, en 42. El total bajó de 118 a 100. Al limitar la comparación a las 39 semanas en común, las cifras pasan de 87 a 92.
+
+## Cómo interpretar los datos
+
+Una semana cuenta si al menos un municipio aporta un registro para el evento y el departamento de procedencia. El conjunto de datos no incluye ceros explícitos. Restringir la comparación a semanas en común selecciona semanas con casos en ambos años. Se desconoce cuántos casos quedaron fuera del sistema.
+
+En **4 de 190** comparaciones de dengue y **9 de 116** de dengue grave con semanas en común, el cambio de signo fue estricto. Se contó un cambio de signo solo cuando un cálculo mostró un aumento y el otro una disminución. Cada evento se analizó por separado. Las comparaciones comparten datos y no miden el riesgo individual.
+
+[Descargue las 396 comparaciones (TSV)](data/week-pairs.tsv) · [Datos semanales (CSV)](data/surveillance_weekly.csv) · [Métodos y referencias (en inglés)](https://github.com/TheThunda01/colombia-dengue-atlas/tree/main/studies/common-weeks) · [Ver el mapa](explore.qmd)
+
+Fuente · [Instituto Nacional de Salud, Bogotá D.C., Portal de Datos Abiertos](https://www.datos.gov.co/d/4hyg-wa9d). Conteos municipales semanales agrupados por departamento, evento y año. Actualización del 17 de octubre de 2024. Datos descargados el 2 de noviembre de 2026. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+:::

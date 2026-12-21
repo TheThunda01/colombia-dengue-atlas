@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 from plotly.offline import get_plotlyjs
 from cartographic_plate import build_plate
+from week_pairs import build as build_week_pairs
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -129,6 +130,7 @@ def main() -> None:
     plate = build_plate()
     if "inkscape_export" not in plate:
         raise RuntimeError("Map exports do not match the generated SVG. Run scripts/cartographic_plate.py --inkscape PATH before publishing.")
+    build_week_pairs()
     payload=bundle();figure(payload)
     shutil.copyfile(ROOT/'data/processed/map_comparison.csv', ROOT/'site/data/map_comparison.csv')
     for file in (ROOT/'figures').glob('map-comparison.*'):

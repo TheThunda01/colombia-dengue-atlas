@@ -53,6 +53,8 @@ The Atlas uses the total number of residents. The [INS incidence indicator](http
 ::: {.overview-section .overview-more}
 ## Explore the rest of the atlas
 
+[See how week 53 changes the comparison in Putumayo](weeks.qmd) · [Comparar semanas en español](semanas.qmd){lang=es hreflang=es}
+
 [Compare four years on a common map scale](figures.qmd) · [Inspect the weekly chart](figures/weekly-comparison.svg) · [Download the weekly figure](figures/weekly-comparison.png)
 
 [Sources and data dictionary](data.qmd) · [Follow one count through the build](build-guide.qmd) · [Visualization tools](tools.qmd)

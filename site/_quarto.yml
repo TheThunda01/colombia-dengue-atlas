@@ -26,6 +26,8 @@ website:
         text: Data & sources
       - text: Learn
         menu:
+          - href: weeks.qmd
+            text: Compare recorded weeks
           - href: reasoning.qmd
             text: Question & reasoning
           - href: glossary.qmd
