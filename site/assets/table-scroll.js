@@ -1,5 +1,5 @@
 // Skip tables in the tab order when every column already fits.
-const tables = document.querySelectorAll("main table");
+const tables = document.querySelectorAll("main table.table");
 function updateFocus(table) {
   if (table.scrollWidth > table.clientWidth) {
     table.tabIndex = 0;

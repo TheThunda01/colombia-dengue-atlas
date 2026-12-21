@@ -2,8 +2,6 @@
 title: "Data, coverage & sources"
 toc: true
 toc-depth: 3
-include-in-header:
-  text: '<script src="assets/table-scroll.js" defer></script>'
 ---
 
 ## Download the pinned release data
